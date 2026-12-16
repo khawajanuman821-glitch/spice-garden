@@ -18,7 +18,7 @@
 
     /* Hero section */
     .hero { background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
-            url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1600') center/cover;
+            url('https://images.pexels.com/photos/7469283/pexels-photo-7469283.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover;
             color: white; text-align: center; padding: 140px 8%; }
     .hero h1 { font-size: 56px; margin-bottom: 16px; }
     .hero p { font-size: 20px; margin-bottom: 32px; }
@@ -33,23 +33,36 @@
 
     /* Menu cards */
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-    .card { background: white; border-radius: 16px; padding: 28px; text-align: center;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.08); transition: transform 0.2s; }
+    .card { background: white; border-radius: 16px; padding: 16px 16px 24px; text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08); transition: transform 0.2s; overflow: hidden; }
     .card:hover { transform: translateY(-6px); }
-    .card .emoji { font-size: 48px; }
-    .card h3 { margin: 12px 0 8px; }
+    .card img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; display: block; }
+    .card h3 { margin: 14px 0 8px; }
     .card p { color: #777; font-size: 14px; margin-bottom: 14px; }
     .card .price { color: #c0392b; font-weight: bold; font-size: 20px; }
 
     /* About */
-    .about { background: #1f1a17; color: white; text-align: center; }
-    .about p { max-width: 700px; margin: auto; line-height: 1.8; color: #ddd; }
+    .about { background: #1f1a17; color: white; }
+    .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+                  max-width: 1100px; margin: auto; }
+    .about-img { width: 100%; height: 420px; object-fit: cover; border-radius: 20px;
+                 box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    .about h2 { text-align: left; }
+    .about .tag { color: #f5a623; font-weight: bold; letter-spacing: 2px; font-size: 13px; }
+    .about-text p { line-height: 1.8; color: #ddd; margin: 16px 0; }
+    .features { list-style: none; margin: 20px 0; }
+    .features li { margin: 10px 0; color: #eee; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 28px; }
+    .stat { background: #2b2420; border-radius: 14px; padding: 18px; text-align: center; }
+    .stat b { display: block; font-size: 28px; color: #f5a623; }
+    .stat span { font-size: 13px; color: #bbb; }
 
     /* Contact */
     .contact-box { max-width: 600px; margin: auto; background: white; padding: 32px;
                    border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); line-height: 2.2; }
 
     footer { background: #1f1a17; color: #aaa; text-align: center; padding: 24px; }
+    footer .credit { font-size: 12px; margin-top: 6px; color: #777; }
 
     /* WhatsApp floating button */
     .whatsapp { position: fixed; bottom: 24px; right: 24px; background: #25d366; color: white;
@@ -61,6 +74,9 @@
       nav ul { display: none; }
       .hero h1 { font-size: 36px; }
       .hero { padding: 100px 6%; }
+      .about-wrap { grid-template-columns: 1fr; gap: 28px; }
+      .about-img { height: 260px; }
+      .about h2 { font-size: 30px; }
     }
   </style>
 </head>
@@ -70,6 +86,7 @@
     <div class="logo">🌶️ Spice Garden</div>
     <ul>
       <li><a href="#menu">Menu</a></li>
+      <li><a href="#specials">Specials</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -86,25 +103,25 @@
     <p class="subtitle">Customer favourites, cooked fresh to order</p>
     <div class="menu-grid">
       <div class="card">
-        <div class="emoji">🍛</div>
+        <img src="https://images.pexels.com/photos/7469283/pexels-photo-7469283.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Chicken Biryani" loading="lazy">
         <h3>Chicken Biryani</h3>
         <p>Fragrant basmati rice layered with spiced chicken</p>
         <div class="price">Rs 650</div>
       </div>
       <div class="card">
-        <div class="emoji">🥘</div>
+        <img src="https://images.pexels.com/photos/29684985/pexels-photo-29684985.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Chicken Karahi" loading="lazy">
         <h3>Chicken Karahi</h3>
         <p>Cooked in a wok with tomatoes, ginger and green chillies</p>
         <div class="price">Rs 1800</div>
       </div>
       <div class="card">
-        <div class="emoji">🍢</div>
+        <img src="https://images.pexels.com/photos/38579058/pexels-photo-38579058.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Seekh Kebab" loading="lazy">
         <h3>Seekh Kebab</h3>
         <p>Minced beef kebabs grilled over charcoal</p>
         <div class="price">Rs 900</div>
       </div>
       <div class="card">
-        <div class="emoji">🍗</div>
+        <img src="https://images.pexels.com/photos/29173114/pexels-photo-29173114.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Chicken Tikka" loading="lazy">
         <h3>Chicken Tikka</h3>
         <p>Marinated overnight and grilled to perfection</p>
         <div class="price">Rs 750</div>
@@ -120,10 +137,10 @@
 
   <script>
     let specials = [
-      { name: "Mutton Pulao", price: 1200, emoji: "🍚", info: "Slow-cooked rice with tender mutton" },
-      { name: "Chapli Kebab", price: 850, emoji: "🥙", info: "Peshawari-style spicy kebab" },
-      { name: "Gulab Jamun", price: 300, emoji: "🍮", info: "Warm sweet dessert in syrup" },
-            { name: "Kheer", price: 250, emoji: "🥣", info: "Creamy rice pudding" }
+      { name: "Mutton Pulao", price: 1200, image: "https://images.pexels.com/photos/35552983/pexels-photo-35552983.jpeg?auto=compress&cs=tinysrgb&w=600", info: "Slow-cooked rice with tender mutton" },
+      { name: "Chapli Kebab", price: 850, image: "https://images.pexels.com/photos/14457194/pexels-photo-14457194.jpeg?auto=compress&cs=tinysrgb&w=600", info: "Peshawari-style spicy kebab" },
+      { name: "Gulab Jamun", price: 300, image: "https://images.pexels.com/photos/15014918/pexels-photo-15014918.jpeg?auto=compress&cs=tinysrgb&w=600", info: "Warm sweet dessert in syrup" },
+      { name: "Kheer", price: 250, image: "https://images.pexels.com/photos/31109623/pexels-photo-31109623.jpeg?auto=compress&cs=tinysrgb&w=600", info: "Creamy rice pudding" }
     ];
 
     let grid = document.getElementById("specials-grid");
@@ -131,19 +148,36 @@
     for (let dish of specials) {
       grid.innerHTML += `
         <div class="card">
-          <div class="emoji">${dish.emoji}</div>
+          <img src="${dish.image}" alt="${dish.name}" loading="lazy">
           <h3>${dish.name}</h3>
           <p>${dish.info}</p>
           <div class="price">Rs ${dish.price}</div>
         </div>`;
     }
   </script>
+
   <section id="about" class="about">
-    <h2>About Us</h2>
-    <p class="subtitle">Serving our city since 2015</p>
-    <p>Spice Garden is a family-run restaurant bringing traditional recipes to your table.
-       Every dish is prepared fresh with hand-ground spices and quality ingredients.
-       Dine in, take away, or order home delivery.</p>
+    <div class="about-wrap">
+      <img class="about-img" src="https://images.pexels.com/photos/37080242/pexels-photo-37080242.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Seekh kebabs grilling over charcoal" loading="lazy">
+      <div class="about-text">
+        <div class="tag">OUR STORY</div>
+        <h2>A Family Recipe Since 2015</h2>
+        <p>Spice Garden started as a small family kitchen with one dream: to serve the real taste
+           of Pakistani home cooking. Today, every dish is still prepared fresh each morning with
+           hand-ground spices and quality ingredients.</p>
+        <ul class="features">
+          <li>🔥 Charcoal-grilled BBQ, cooked to order</li>
+          <li>🌿 Fresh ingredients and hand-ground spices daily</li>
+          <li>👨‍👩‍👧 Separate family seating and free parking</li>
+          <li>🚚 Home delivery, free on orders above Rs 2000</li>
+        </ul>
+        <div class="stats">
+          <div class="stat"><b>2015</b><span>Serving since</span></div>
+          <div class="stat"><b>12 hrs</b><span>Open every day</span></div>
+          <div class="stat"><b>100%</b><span>Fresh daily</span></div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="contact">
@@ -152,14 +186,18 @@
     <div class="contact-box">
       📍 <b>Address:</b> Main Boulevard, Lahore<br>
       📞 <b>Phone:</b> 0300 1234567<br>
-      🕐 <b>Hours:</b> 12:00 PM – 12:00 AM, every day<br>
+      🕐 <b>Hours:</b> 12:00 PM to 12:00 AM, every day<br>
       🚚 <b>Delivery:</b> Free above Rs 2000
     </div>
   </section>
 
-  <footer>© 2026 Spice Garden. All rights reserved.</footer>
+  <footer>
+    © 2026 Spice Garden · Demo AI website built by Khawaja Numan
+    <div class="credit">Food photos from Pexels</div>
+  </footer>
 
   <a href="https://wa.me/923001234567" class="whatsapp" target="_blank">💬 Order on WhatsApp</a>
+
   <!-- ========== CHATBOT ========== -->
   <style>
     #chat-toggle { position: fixed; bottom: 90px; right: 24px; width: 60px; height: 60px;
@@ -208,15 +246,15 @@
       messages.scrollTop = messages.scrollHeight;
     }
 
-    // 3. Decide what the bot should answer
+    // 3. Backup keyword answers (used only if the AI can't be reached)
     function getReply(question) {
       const q = question.toLowerCase();
 
       if (q.includes('biryani')) return 'Our Chicken Biryani is Rs 650: fragrant basmati rice with spiced chicken. 🍛';
       if (q.includes('karahi')) return 'Chicken Karahi is Rs 1800, cooked fresh with tomatoes, ginger and green chillies. 🥘';
-            if (q.includes('kebab')) return 'Seekh Kebab is Rs 900, grilled over charcoal. 🍢';
+      if (q.includes('kebab')) return 'Seekh Kebab is Rs 900, grilled over charcoal. 🍢';
       if (q.includes('parking')) return 'Yes, free parking is available in front of the restaurant. 🚗';
-            if (q.includes('tikka')) return 'Chicken Tikka is Rs 750, marinated overnight and grilled. 🍗';
+      if (q.includes('tikka')) return 'Chicken Tikka is Rs 750, marinated overnight and grilled. 🍗';
       if (q.includes('card') || q.includes('cash') || q.includes('pay')) return 'We accept cash and card payments. 💳';
       if (q.includes('family')) return 'Yes, we have separate family seating. 👨‍👩‍👧';
       if (q.includes('menu') || q.includes('food') || q.includes('price'))
@@ -290,5 +328,6 @@
       }
     }
   </script>
+
 </body>
 </html>
