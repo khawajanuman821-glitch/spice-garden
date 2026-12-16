@@ -112,6 +112,32 @@
     </div>
   </section>
 
+  <section id="specials">
+    <h2>Today's Specials</h2>
+    <p class="subtitle">Built automatically with JavaScript</p>
+    <div class="menu-grid" id="specials-grid"></div>
+  </section>
+
+  <script>
+    let specials = [
+      { name: "Mutton Pulao", price: 1200, emoji: "🍚", info: "Slow-cooked rice with tender mutton" },
+      { name: "Chapli Kebab", price: 850, emoji: "🥙", info: "Peshawari-style spicy kebab" },
+      { name: "Gulab Jamun", price: 300, emoji: "🍮", info: "Warm sweet dessert in syrup" },
+            { name: "Kheer", price: 250, emoji: "🥣", info: "Creamy rice pudding" }
+    ];
+
+    let grid = document.getElementById("specials-grid");
+
+    for (let dish of specials) {
+      grid.innerHTML += `
+        <div class="card">
+          <div class="emoji">${dish.emoji}</div>
+          <h3>${dish.name}</h3>
+          <p>${dish.info}</p>
+          <div class="price">Rs ${dish.price}</div>
+        </div>`;
+    }
+  </script>
   <section id="about" class="about">
     <h2>About Us</h2>
     <p class="subtitle">Serving our city since 2015</p>
