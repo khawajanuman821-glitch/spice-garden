@@ -251,10 +251,44 @@
       addMessage(text, 'user');
       input.value = '';
       setTimeout(function () {
-        addMessage(getReply(text), 'bot');
+        askAI(text);
       }, 500);
     });
   </script>
 
+  <script>
+    // Remembers the conversation so the AI understands follow-up questions
+    let chatHistory = [];
+
+    async function askAI(text) {
+      // Show "Typing..." while we wait for the AI
+      const typing = document.createElement('div');
+      typing.className = 'msg bot';
+      typing.textContent = 'Typing...';
+      messages.appendChild(typing);
+      messages.scrollTop = messages.scrollHeight;
+
+      try {
+        // Send the question to our Netlify server code
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: chatHistory })
+        });
+        const data = await res.json();
+
+        typing.remove();
+        addMessage(data.reply, 'bot');
+
+        // Save this exchange to the history
+        chatHistory.push({ role: 'user', parts: [{ text: text }] });
+        chatHistory.push({ role: 'model', parts: [{ text: data.reply }] });
+      } catch (error) {
+        // If the AI can't be reached, use the old keyword answers
+        typing.remove();
+        addMessage(getReply(text), 'bot');
+      }
+    }
+  </script>
 </body>
 </html>
