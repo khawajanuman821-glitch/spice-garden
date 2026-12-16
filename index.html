@@ -1,26 +1,139 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Spice Garden Restaurant</title>
   <style>
-    body { font-family: Arial; margin: 0; background: #fff8f0; }
-    header { background: #c0392b; color: white; padding: 40px; text-align: center; }
-    section { padding: 30px; max-width: 700px; margin: auto; }
-    .item { background: white; padding: 15px; margin: 10px 0; border-radius: 10px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #2d2d2d; background: #fffaf3; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navigation bar */
+    nav { position: sticky; top: 0; background: #1f1a17; color: white; display: flex;
+          justify-content: space-between; align-items: center; padding: 16px 8%; z-index: 10; }
+    nav .logo { font-size: 24px; font-weight: bold; color: #f5a623; }
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav ul a:hover { color: #f5a623; }
+
+    /* Hero section */
+    .hero { background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+            url('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=1600') center/cover;
+            color: white; text-align: center; padding: 140px 8%; }
+    .hero h1 { font-size: 56px; margin-bottom: 16px; }
+    .hero p { font-size: 20px; margin-bottom: 32px; }
+    .btn { background: #f5a623; color: #1f1a17; padding: 14px 32px; border-radius: 30px;
+           font-weight: bold; display: inline-block; }
+    .btn:hover { background: #ffbf47; }
+
+    /* Sections */
+    section { padding: 80px 8%; }
+    h2 { text-align: center; font-size: 38px; margin-bottom: 12px; }
+    .subtitle { text-align: center; color: #777; margin-bottom: 48px; }
+
+    /* Menu cards */
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .card { background: white; border-radius: 16px; padding: 28px; text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08); transition: transform 0.2s; }
+    .card:hover { transform: translateY(-6px); }
+    .card .emoji { font-size: 48px; }
+    .card h3 { margin: 12px 0 8px; }
+    .card p { color: #777; font-size: 14px; margin-bottom: 14px; }
+    .card .price { color: #c0392b; font-weight: bold; font-size: 20px; }
+
+    /* About */
+    .about { background: #1f1a17; color: white; text-align: center; }
+    .about p { max-width: 700px; margin: auto; line-height: 1.8; color: #ddd; }
+
+    /* Contact */
+    .contact-box { max-width: 600px; margin: auto; background: white; padding: 32px;
+                   border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); line-height: 2.2; }
+
+    footer { background: #1f1a17; color: #aaa; text-align: center; padding: 24px; }
+
+    /* WhatsApp floating button */
+    .whatsapp { position: fixed; bottom: 24px; right: 24px; background: #25d366; color: white;
+                padding: 14px 22px; border-radius: 30px; font-weight: bold;
+                box-shadow: 0 4px 14px rgba(0,0,0,0.25); }
+
+    /* Mobile phones */
+    @media (max-width: 700px) {
+      nav ul { display: none; }
+      .hero h1 { font-size: 36px; }
+      .hero { padding: 100px 6%; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Spice Garden</h1>
-    <p>Authentic Pakistani food in your city</p>
-  </header>
 
-  <section>
+  <nav>
+    <div class="logo">🌶️ Spice Garden</div>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <h1>Authentic Pakistani Flavours</h1>
+    <p>Fresh biryani, sizzling karahi and smoky BBQ, made with love every day.</p>
+    <a href="#menu" class="btn">View Our Menu</a>
+  </div>
+
+  <section id="menu">
     <h2>Our Menu</h2>
-    <div class="item">Chicken Biryani - Rs 650</div>
-    <div class="item">Chicken Karahi - Rs 1800</div>
-    <div class="item">Seekh Kebab - Rs 900</div>
-    <div class="item">Chicken Tikka - Rs 750</div>
+    <p class="subtitle">Customer favourites, cooked fresh to order</p>
+    <div class="menu-grid">
+      <div class="card">
+        <div class="emoji">🍛</div>
+        <h3>Chicken Biryani</h3>
+        <p>Fragrant basmati rice layered with spiced chicken</p>
+        <div class="price">Rs 650</div>
+      </div>
+      <div class="card">
+        <div class="emoji">🥘</div>
+        <h3>Chicken Karahi</h3>
+        <p>Cooked in a wok with tomatoes, ginger and green chillies</p>
+        <div class="price">Rs 1800</div>
+      </div>
+      <div class="card">
+        <div class="emoji">🍢</div>
+        <h3>Seekh Kebab</h3>
+        <p>Minced beef kebabs grilled over charcoal</p>
+        <div class="price">Rs 900</div>
+      </div>
+      <div class="card">
+        <div class="emoji">🍗</div>
+        <h3>Chicken Tikka</h3>
+        <p>Marinated overnight and grilled to perfection</p>
+        <div class="price">Rs 750</div>
+      </div>
+    </div>
   </section>
+
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p class="subtitle">Serving our city since 2015</p>
+    <p>Spice Garden is a family-run restaurant bringing traditional recipes to your table.
+       Every dish is prepared fresh with hand-ground spices and quality ingredients.
+       Dine in, take away, or order home delivery.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Visit Us</h2>
+    <p class="subtitle">We'd love to serve you</p>
+    <div class="contact-box">
+      📍 <b>Address:</b> Main Boulevard, Lahore<br>
+      📞 <b>Phone:</b> 0300 1234567<br>
+      🕐 <b>Hours:</b> 12:00 PM – 12:00 AM, every day<br>
+      🚚 <b>Delivery:</b> Free above Rs 2000
+    </div>
+  </section>
+
+  <footer>© 2026 Spice Garden. All rights reserved.</footer>
+
+  <a href="https://wa.me/923001234567" class="whatsapp" target="_blank">💬 Order on WhatsApp</a>
+
 </body>
 </html>
