@@ -73,17 +73,31 @@ async function askGemini(model, contents) {
   }
 }
 
+// CORS: which websites may use this chatbot.
+// "*" means any website. For a real client, set ALLOWED_ORIGIN on Netlify
+// to their domain, e.g. https://www.clientsite.com
+const CORS = {
+  "Access-Control-Allow-Origin": process.env.ALLOWED_ORIGIN || "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+
 export default async (req) => {
-  // 1. Only accept messages sent from our chat box
+  // 0. Browsers send an OPTIONS "permission check" before the real message
+  if (req.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: CORS });
+  }
+
+  // 1. Only accept messages sent from a chat box
   if (req.method !== "POST") {
-    return new Response("Method not allowed", { status: 405 });
+    return new Response("Method not allowed", { status: 405, headers: CORS });
   }
 
   // 2. Read the customer's message and the earlier chat
   const { message, history } = await req.json();
 
   if (!message || message.length > 500) {
-    return Response.json({ reply: "Please send a shorter message." });
+    return Response.json({ reply: "Please send a shorter message." }, { headers: CORS });
   }
 
   const contents = [
@@ -95,14 +109,14 @@ export default async (req) => {
   for (const model of MODELS) {
     const reply = await askGemini(model, contents);
     if (reply) {
-      return Response.json({ reply });
+      return Response.json({ reply }, { headers: CORS });
     }
   }
 
   // 4. If every model failed, send a polite message
   return Response.json({
     reply: "Sorry, our assistant is very busy right now. Please try again in a minute, or call us at 0300 1234567.",
-  });
+  }, { headers: CORS });
 };
 
 // The chat box will talk to this address
