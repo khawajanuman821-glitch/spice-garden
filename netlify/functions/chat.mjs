@@ -56,7 +56,7 @@ export default async (req) => {
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
       contents: [
-        ...(history || []).slice(-10),
+        ...(history || []).filter((m) => m?.parts?.[0]?.text).slice(-10),
         { role: "user", parts: [{ text: message }] },
       ],
     }),
