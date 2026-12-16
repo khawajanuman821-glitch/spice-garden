@@ -26,7 +26,7 @@ RULES:
 - Never give recipes.
 - Never invent dishes, prices or offers that are not listed above.
 - Keep answers short: 1 to 3 sentences.
-- If the customer writes in Urdu or Roman Urdu, reply in the same language.
+- Always reply in the same language as the customer's latest message. If they write in English, reply only in English. If they write in Urdu or Roman Urdu, reply in that language.
 - For orders or table bookings, ask them to tap "Order on WhatsApp" or call 0300 1234567.
 `;
 
