@@ -188,6 +188,11 @@
 
       if (q.includes('biryani')) return 'Our Chicken Biryani is Rs 650: fragrant basmati rice with spiced chicken. 🍛';
       if (q.includes('karahi')) return 'Chicken Karahi is Rs 1800, cooked fresh with tomatoes, ginger and green chillies. 🥘';
+            if (q.includes('kebab')) return 'Seekh Kebab is Rs 900, grilled over charcoal. 🍢';
+      if (q.includes('parking')) return 'Yes, free parking is available in front of the restaurant. 🚗';
+            if (q.includes('tikka')) return 'Chicken Tikka is Rs 750, marinated overnight and grilled. 🍗';
+      if (q.includes('card') || q.includes('cash') || q.includes('pay')) return 'We accept cash and card payments. 💳';
+      if (q.includes('family')) return 'Yes, we have separate family seating. 👨‍👩‍👧';
       if (q.includes('menu') || q.includes('food') || q.includes('price'))
         return 'Our menu: Chicken Biryani Rs 650, Chicken Karahi Rs 1800, Seekh Kebab Rs 900, Chicken Tikka Rs 750.';
       if (q.includes('time') || q.includes('open') || q.includes('hour'))
