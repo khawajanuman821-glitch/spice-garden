@@ -30,6 +30,49 @@ RULES:
 - For orders or table bookings, ask them to tap "Order on WhatsApp" or call 0300 1234567.
 `;
 
+// Models to try, in order. If the first one is busy, we try the next one.
+const MODELS = [
+  process.env.GEMINI_MODEL || "gemini-flash-latest",
+  "gemini-flash-lite-latest",
+];
+
+// Ask one Gemini model, but give up after 8 seconds
+async function askGemini(model, contents) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      signal: controller.signal,
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": process.env.GEMINI_API_KEY,
+      },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+        contents,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      console.log(`Gemini error (${model}):`, JSON.stringify(data));
+      return null;
+    }
+
+    const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("");
+    return reply || null;
+  } catch (error) {
+    console.log(`Gemini timeout or network error (${model}):`, error.message);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export default async (req) => {
   // 1. Only accept messages sent from our chat box
   if (req.method !== "POST") {
@@ -43,40 +86,23 @@ export default async (req) => {
     return Response.json({ reply: "Please send a shorter message." });
   }
 
-  // 3. Send everything to Gemini, with our secret key
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const contents = [
+    ...(history || []).filter((m) => m?.parts?.[0]?.text).slice(-10),
+    { role: "user", parts: [{ text: message }] },
+  ];
 
-  const response = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": process.env.GEMINI_API_KEY,
-    },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-      contents: [
-        ...(history || []).filter((m) => m?.parts?.[0]?.text).slice(-10),
-        { role: "user", parts: [{ text: message }] },
-      ],
-    }),
-  });
-
-  const data = await response.json();
-
-  // 4. If something went wrong, log it and send a polite message
-  if (!response.ok) {
-    console.log("Gemini error:", JSON.stringify(data));
-    return Response.json({
-      reply: "Sorry, I'm having trouble right now. Please call us at 0300 1234567.",
-    });
+  // 3. Try each model until one answers
+  for (const model of MODELS) {
+    const reply = await askGemini(model, contents);
+    if (reply) {
+      return Response.json({ reply });
+    }
   }
 
-  // 5. Send the AI's answer back to the website
-  const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("")
-    || "Sorry, I didn't catch that. Could you ask again?";
-
-  return Response.json({ reply });
+  // 4. If every model failed, send a polite message
+  return Response.json({
+    reply: "Sorry, our assistant is very busy right now. Please try again in a minute, or call us at 0300 1234567.",
+  });
 };
 
 // The chat box will talk to this address
