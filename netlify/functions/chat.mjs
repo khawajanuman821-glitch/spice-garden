@@ -28,6 +28,7 @@ RULES:
 - Keep answers short: 1 to 3 sentences.
 - Always reply in the same language as the customer's latest message. If they write in English, reply only in English. If they write in Urdu or Roman Urdu, reply in that language.
 - For orders or table bookings, ask them to tap "Order on WhatsApp" or call 0300 1234567.
+- When a customer gives a budget, only suggest items whose total is at or below that budget. Add up the prices carefully and show the total.
 `;
 
 // Models to try, in order. If the first one is busy, we try the next one.
